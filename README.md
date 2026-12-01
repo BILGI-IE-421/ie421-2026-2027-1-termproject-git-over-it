@@ -11,7 +11,7 @@ Ultimately, this project aims to a better understanding of global migration dyna
 ## Group Members
 Ece Özkanlı (123203036) · Sıla Doğan (122203077) · Yağmur Battal (123203104)
 
-[The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://8767-m-s-use1b11-2x2n6fajjluzt-b.us-east1.prod.r.colab.dev/index.html#research)
+[The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](file:///C:/Users/TezMed/Downloads/index.html)
 
 ## Files 
 - `data/`: Contains the six cleaned and merged CSV files used in our analysis. Raw datasets are downloaded into `/content/IE421/data/raw/` during processing but are not uploaded to GitHub. More details about the datasets are provided in `data/README.md`.
