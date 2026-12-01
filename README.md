@@ -25,7 +25,7 @@ Ece Özkanlı (123203036) · Sıla Doğan (122203077) · Yağmur Battal (1232031
 
   **Figure 3.** A box plot compares the number of reported refugees per 1,000 residents across the five host countries.
 
-  **Figure 4.** A line chart tracks total conflict-related internal displacement across the five main countries of origin.
+  **Figure 4.** A line chart tracks total internal displacement across the five main countries of origin.
 
   **Figure 5.** An interactive bubble chart compares GDP per capita and reported refugees per 1,000 residents, with bubble size representing population.
 
