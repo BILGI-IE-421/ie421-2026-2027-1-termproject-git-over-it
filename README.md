@@ -39,4 +39,5 @@ Write your three main findings, one sentence each. Put the numbers in context. N
 
 ## Hosting
 The project is hosted using GitHub Pages (https://bilgi-ie-421.github.io/demo-repository).
-Your page should be available as (https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-yourteamname)
+
+Website: [The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
