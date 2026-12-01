@@ -30,7 +30,7 @@ This project uses four datasets from three sources: UNHCR refugee data (Dataset 
 - **Date accessed:** 18 November 2026
 - **Time range and granularity:** 1960–2025 (raw year columns); 2008–2016 (analysis period), one row per country or economy and year after cleaning.
 - **Size:** 266 rows × 71 columns (raw); 1,953 rows × 4 columns (cleaned).
-- **Columns used:** country_code, country_name, year, gdp_per_capita_ppp.
+- **Columns used:** country_code (three-letter country or economy code), country_name (name of the country or economy), year (reporting year), gdp_per_capita_ppp (GDP per capita adjusted for purchasing power parity, measured in constant international dollars).
 - **Known issues:** The raw dataset contains 177 missing GDP values within the analysis period. It also includes regional and income groups, an extra empty column, and GDP values stored in separate year columns. After cleaning, 168 missing GDP values remain, representing 8.60% of the records. There are no duplicate country–year records.
 - **Cleaning decisions and why:**  Selected the period 2008–2016 to match our research questions. Removed regional and income groups to focus on individual countries and economies. Excluded the unclassified entry with no GDP values during the selected period. Converted year columns into rows to make the dataset easier to combine with other datasets. Standardized column names and data types. Kept missing GDP values as missing instead of replacing them with zero. Kept country codes for dataset matching and checked that each country–year combination appears only once.
 - **How to regenerate:** python scripts/download_data.py && python scripts/preprocess.py
