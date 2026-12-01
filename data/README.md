@@ -41,7 +41,7 @@ This project uses four datasets from three sources: UNHCR refugee data (Dataset 
 - **Date accessed:** 18 November 2026
 - **Time range and granularity:**  2008–2025 (raw); 2008–2016 (analysis period), one row per country or territory and year after cleaning.
 - **Size:**  2,503 rows × 11 columns (raw sheet); 1,125 rows × 5 columns (cleaned).
-- **Columns used:** country_code, country_name, year, conflict_stock_people, disaster_stock_people.
+- **Columns used:** country_code (three-letter country or territory code), country_name (name of the country or territory), year (reporting year), conflict_stock_people (number of people internally displaced due to conflict at the end of the year), disaster_stock_people (number of people internally displaced due to disasters at the end of the year).
 - **Known issues:** The cleaned dataset contains 689 missing conflict stock values and 932 missing disaster stock values. Data availability varies across countries and years, especially for disaster displacement. Stock values represent people living in internal displacement at the end of each year, not new displacement movements. 
 - **Cleaning decisions and why:** Selected the period 2008–2016 to match our research questions. Kept only country identifiers, year, and conflict and disaster stock values to focus on internally displaced people. Kept missing values as missing instead of replacing them with zero to avoid misleading results. Kept country codes for dataset matching and checked that each country–year combination appears only once.
 - **How to regenerate:** python scripts/download_data.py && python scripts/preprocess.py
