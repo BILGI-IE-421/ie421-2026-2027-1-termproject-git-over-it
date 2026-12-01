@@ -32,7 +32,9 @@ python scripts/figures.py
 ```
 
 ## Key findings
-Write your three main findings, one sentence each. Put the numbers in context. No visuals here.
+- By 2016, Türkiye was hosting about 2.87 million refugees, the most among the five host countries we compared.
+- Relative to its population, Jordan stood out among the five hosts, with the highest median of about 68 reported refugees per 1,000 residents over 2008–2016.
+- Across the five main countries of origin in our study, the number of people reported as internally displaced by conflict more than doubled, rising from 6.6 million in 2012 to 15.4 million in 2015.
 
 ## Hosting
 GitHub Page: [git over it repository](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it)
