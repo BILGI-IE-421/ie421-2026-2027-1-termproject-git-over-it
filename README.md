@@ -11,9 +11,6 @@ Ultimately, this project aims to a better understanding of global migration dyna
 ## Group Members
 Ece Özkanlı (123203036) · Sıla Doğan (122203077) · Yağmur Battal (123203104)
 
-## Project Website
-
-[The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
 
 ## Files 
 - `data/`: Contains the six cleaned and merged CSV files used in our analysis. Raw datasets are downloaded into `/content/IE421/data/raw/` during processing but are not uploaded to GitHub. More details about the datasets are provided in `data/README.md`.
@@ -38,6 +35,6 @@ python scripts/figures.py
 Write your three main findings, one sentence each. Put the numbers in context. No visuals here.
 
 ## Hosting
-GitHub Page: [git over it repository](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it).
+GitHub Page: [git over it repository](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it)
 
 Website: [The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
