@@ -20,7 +20,7 @@ This project uses four datasets from three sources: UNHCR refugee data (Dataset 
 - **Time range and granularity:** 1960–2025 (raw); 2008–2016 (analysis period), one row per country or economy and year after cleaning.
 - **Size:** 266 rows × 71 columns (raw); 1,953 rows × 4 columns (cleaned).
 - **Columns used:** country_code, country_name, year, total_population.
-- **Known issues:** The raw dataset contains nine missing population values within the analysis period. It also includes regional and income groups, an extra empty column, and population values stored in separate year columns.
+- **Known issues:** The original dataset has nine missing population values for the years included in our analysis. It also contains regional and income group data, an extra empty column, and separate columns for each year. During cleaning, we removed the regional and income group entries and excluded the empty column. We also changed the format by turning the year columns into rows. In the final dataset, there are no missing values in the columns we use for our analysis.
 - **Cleaning decisions and why:** Selected the period 2008–2016 to match our research questions. Removed regional and income groups to focus on individual countries and economies. Excluded the unclassified entry with no population values during the selected period. Converted year columns into rows to make the dataset easier to combine with other datasets. Standardized column names and data types. Kept country codes for dataset matching and checked that each country–year combination appears only once.
 - **How to regenerate:** python scripts/download_data.py && python scripts/preprocess.py
 
