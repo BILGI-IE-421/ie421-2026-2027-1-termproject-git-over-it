@@ -38,6 +38,6 @@ python scripts/figures.py
 Write your three main findings, one sentence each. Put the numbers in context. No visuals here.
 
 ## Hosting
-GitHub Page:[https://bilgi-ie-421.github.io/demo-repository](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it).
+GitHub Page: [git over it](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it).
 
 Website: [The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
