@@ -19,17 +19,17 @@ Ece Özkanlı (123203036) · Sıla Doğan (122203077) · Yağmur Battal (1232031
   
 - `visuals/`: Static and interactive figures used on our project website.
 
-**Figure 1.** A heatmap shows how refugee counts changed across the five main host countries from 2008 to 2016.
+  **Figure 1.** A heatmap shows how refugee counts changed across the five main host countries from 2008 to 2016.
 
-**Figure 2.** A grouped bar chart compares annual refugee counts from the five main countries of origin.
+  **Figure 2.** A grouped bar chart compares annual refugee counts from the five main countries of origin.
 
-**Figure 3.** A box plot compares the number of reported refugees per 1,000 residents across the five host countries.
+  **Figure 3.** A box plot compares the number of reported refugees per 1,000 residents across the five host countries.
 
-**Figure 4.** A line chart tracks total conflict-related internal displacement across the five main countries of origin.
+  **Figure 4.** A line chart tracks total conflict-related internal displacement across the five main countries of origin.
 
-**Figure 5.** An interactive bubble chart compares GDP per capita and reported refugees per 1,000 residents, with bubble size representing population.
+  **Figure 5.** An interactive bubble chart compares GDP per capita and reported refugees per 1,000 residents, with bubble size representing population.
 
-**Figure 6.** An interactive 3D globe maps reported refugees per 1,000 residents by country and year.
+  **Figure 6.** An interactive 3D globe maps reported refugees per 1,000 residents by country and year.
 - `index.html`: The homepage for our GitHub Pages site.
 - `PROPOSAL.md`, `AI_USAGE.md`: Your proposal and your AI usage statement.
 - `requirements.txt`: The Python packages required to run our scripts.
