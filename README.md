@@ -16,10 +16,23 @@ Ece Özkanlı (123203036) · Sıla Doğan (122203077) · Yağmur Battal (1232031
 - `data/`: Contains the six cleaned and merged CSV files used in our analysis. Raw datasets are downloaded into `/content/IE421/data/raw/` during processing but are not uploaded to GitHub. More details about the datasets are provided in `data/README.md`.
 `data/README.md`.
 - `scripts/`: Contains the Python scripts used to download, clean, explore, and visualize the data. `download_data.py`: Downloads the raw datasets from UNHCR, the World Bank, and IDMC. `preprocess_data.py`: Cleans and prepares the datasets for analysis, including standardizing country codes. `eda_notebook.ipynb`: Explores the UNHCR dataset, checks missing values, compares refugee-hosting and refugee-origin countries, and creates a heatmap and grouped bar chart.
-- `visuals/`: Figure 1: Shows the annual changes in refugee populations originating from the top five refugee-origin countries between 2008 and 2016. Figure 2: Shows the changes in refugee populations across the top five refugee-hosting countries between 2008 and 2016.
-- `index.html` and `css/`: Main webpage for GitHub Pages hosting.
+  
+- `visuals/`: Static and interactive figures used on our project website.
+
+**Figure 1.** A heatmap shows how refugee counts changed across the five main host countries from 2008 to 2016.
+
+**Figure 2.** A grouped bar chart compares annual refugee counts from the five main countries of origin.
+
+**Figure 3.** A box plot compares the number of reported refugees per 1,000 residents across the five host countries.
+
+**Figure 4.** A line chart tracks total conflict-related internal displacement across the five main countries of origin.
+
+**Figure 5.** An interactive bubble chart compares GDP per capita and reported refugees per 1,000 residents, with bubble size representing population.
+
+**Figure 6.** An interactive 3D globe maps reported refugees per 1,000 residents by country and year.
+- `index.html`: The homepage for our GitHub Pages site.
 - `PROPOSAL.md`, `AI_USAGE.md`: Your proposal and your AI usage statement.
-- `requirements.txt`: Python libraries your scripts need.
+- `requirements.txt`: The Python packages required to run our scripts.
 - `.github/`: The automatic repository check. Leave it as it is.
 
 ## How to run
