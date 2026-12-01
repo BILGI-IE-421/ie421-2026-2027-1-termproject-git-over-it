@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Global Refugee Landscape: Origins, Hosts, and Internal Displacement</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --paper: #F7F5EF;
+  --ink: #19344A;
+  --sea: #166B75;
+  --earth: #A44D32;
+  --muted: #52616B;
+  --border: #DCDDD6;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--earth);
+  outline-offset: 4px;
+}
+
+.container {
+  max-width: 1080px;
+  width: 90%;
+  margin: auto;
+}
+
+/* NAVIGATION */
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px 0;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover { text-decoration: underline; }
+
+/* HERO */
+.hero {
+  padding: 95px 0 70px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kicker {
+  color: var(--sea);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  letter-spacing: -1.7px;
+  max-width: 900px;
+  margin: 25px 0;
+}
+
+.hero h1 em {
+  color: var(--sea);
+  font-weight: 400;
+}
+
+.lead {
+  font-size: 21px;
+  color: var(--muted);
+  max-width: 710px;
+  line-height: 1.6;
+}
+
+.hero-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 35px;
+  border-top: 1px solid var(--border);
+  margin-top: 65px;
+  padding-top: 25px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* SECTIONS */
+section.content {
+  padding: 75px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  color: var(--sea);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 12px 0 22px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 690px;
+  margin-bottom: 35px;
+}
+
+/* RESEARCH QUESTIONS */
+.question {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+
+.number {
+  color: var(--earth);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.question h3 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.question p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 750px;
+}
+
+/* FINDINGS */
+.findings {
+  background: #FFFFFF;
+}
+
+.figure {
+  margin: 50px 0;
+}
+
+.figure-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.figure h3 {
+  font-size: 27px;
+  margin: 12px 0 18px;
+}
+
+.figure-id {
+  color: var(--earth);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chart-area {
+  height: 290px;
+  border: 1px dashed #A9B5B7;
+  background: #FAFAF7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.chart-area p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* EXPLORE */
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.explore-item {
+  border-top: 2px solid var(--sea);
+  padding-top: 20px;
+}
+
+.explore-item h3 {
+  font-size: 24px;
+}
+
+.explore-item p {
+  color: var(--muted);
+}
+
+/* OTHER */
+.note {
+  background: #E9EFEB;
+  border-left: 4px solid var(--sea);
+  padding: 18px 24px;
+  margin-top: 25px;
+}
+
+.note p { margin: 0; }
+
+.method-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.method-row h3 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.method-row p {
+  color: var(--muted);
+  margin: 0;
+}
+
+footer {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 45px 0;
+  font-size: 14px;
+}
+
+footer p {
+  color: #E5EAED;
+  margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+  .hero { padding: 65px 0 45px; }
+  .hero h1 { letter-spacing: -0.8px; }
+  .question { grid-template-columns: 40px 1fr; }
+  .explore-grid, .method-row { grid-template-columns: 1fr; }
+  section.content { padding: 55px 0; }
+  .chart-area { height: 230px; }
+}
+
+/* HERO IMAGE UPDATE START */
+
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 110px 0 70px;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(18, 28, 38, 0.78) 0%,
+      rgba(18, 28, 38, 0.60) 38%,
+      rgba(18, 28, 38, 0.40) 60%,
+      rgba(18, 28, 38, 0.58) 100%
+    ),
+    url("images/migration-hero.png");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.22), rgba(0,0,0,0.05)),
+    linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 760px;
+}
+
+.hero .kicker {
+  color: #d7e8ec;
+}
+
+.hero h1 {
+  color: white;
+  max-width: 760px;
+  margin-top: 18px;
+}
+
+.hero h1 em {
+  color: #d7f0f2;
+}
+
+.hero .lead {
+  color: rgba(255,255,255,0.88);
+  max-width: 650px;
+}
+
+.hero-details {
+  border-top: 1px solid rgba(255,255,255,0.28);
+  padding-top: 18px;
+  margin-top: 32px;
+  color: rgba(255,255,255,0.90);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 78vh;
+    padding: 80px 0 50px;
+    background-position: 62% center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+}
+
+/* HERO IMAGE UPDATE END */
+
+
+/* TYPOGRAPHY BLUR UPDATE START */
+
+/* Ana metinler */
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Bütün başlıklar */
+h1, h2, h3 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.18;
+}
+
+/* Ana sayfa başlığı */
+.hero h1 {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 1.12;
+    letter-spacing: 0.3px;
+}
+
+/* Bölüm başlıkları */
+.section-title {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.2;
+}
+
+/* Alt başlıklar */
+.question h3,
+.figure h3,
+.explore-item h3 {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 25px;
+    letter-spacing: 0.3px;
+}
+
+/* Navigasyon */
+nav a, .logo {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-weight: 700;
+}
+
+/* Fotoğrafın blur efekti */
+.hero {
+    position: relative;
+    isolation: isolate;
+    background-image: none !important;
+    overflow: hidden;
+}
+
+/* Fotoğrafı arka planda ayrı katmanda tutuyoruz */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    z-index: -2;
+
+    background-image: url("images/migration-hero.png");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+
+    filter: blur(7px);
+    transform: scale(1.04);
+}
+
+/* Yazının okunabilmesi için koyu katman */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(15, 25, 35, 0.82) 0%,
+        rgba(15, 25, 35, 0.62) 48%,
+        rgba(15, 25, 35, 0.38) 100%
+    );
+}
+
+/* Başlık ve diğer metinler net kalır */
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1,
+.hero .lead,
+.hero .kicker,
+.hero-details {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: clamp(43px, 10vw, 65px);
+    }
+
+    .hero::before {
+        background-position: 60% center;
+    }
+}
+
+/* TYPOGRAPHY BLUR UPDATE END */
+
+
+/* HEADER HERO TYPO UPDATE START */
+
+/* Genel tipografi */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #ffffff;
+    color: #202A33;
+}
+
+p, nav a, .logo, .lead, .hero-details, .kicker {
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+h1, h2, .section-title {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    line-height: 1.08;
+}
+
+h3 {
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+}
+
+/* Header artık görselin üstünde */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    z-index: 20;
+}
+
+.nav {
+    padding: 24px 0;
+}
+
+.logo {
+    color: #ffffff !important;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+nav a {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #F2D6A2 !important;
+}
+
+/* Hero üstten header'ı da kapsasın */
+.hero {
+    margin-top: 0 !important;
+    padding-top: 150px !important;
+    min-height: 100vh !important;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-image: none !important;
+    overflow: hidden;
+}
+
+/* Blur arka plan görseli */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    z-index: -2;
+    background-image: url("images/migration-hero.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: blur(9px);
+    transform: scale(1.06);
+}
+
+/* Koyu overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 18, 28, 0.78) 0%,
+        rgba(10, 18, 28, 0.58) 45%,
+        rgba(10, 18, 28, 0.42) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    max-width: 780px;
+}
+
+.hero .kicker {
+    color: rgba(255,255,255,0.92);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 1.02;
+    margin: 18px 0 24px;
+    max-width: 850px;
+}
+
+/* italik vurgu */
+.hero h1 em {
+    color: #F2D6A2;
+    font-style: italic;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+}
+
+/* Açıklama */
+.hero .lead {
+    color: rgba(255,255,255,0.92);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 690px;
+}
+
+/* Alt bilgi */
+.hero-details {
+    border-top: 1px solid rgba(255,255,255,0.24);
+    padding-top: 18px;
+    margin-top: 28px;
+    color: rgba(255,255,255,0.92);
+    font-size: 14px;
+    font-weight: 500;
+    gap: 20px 32px;
+}
+
+/* Eski hero foto bloğu görünmesin */
+.hero-photo {
+    display: none !important;
+}
+
+/* Sayfanın diğer başlıkları */
+.section-title {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.08;
+}
+
+.question h3,
+.figure h3,
+.explore-item h3,
+.method-row h3 {
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+    header {
+        border-bottom: none;
+    }
+
+    .nav {
+        padding: 18px 0;
+    }
+
+    .hero {
+        padding-top: 130px !important;
+        min-height: 85vh !important;
+        align-items: flex-end;
+    }
+
+    .hero::before {
+        background-position: 58% center;
+        filter: blur(8px);
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 13vw, 72px);
+        line-height: 1.03;
+    }
+
+    .hero .lead {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .hero-details {
+        font-size: 12px;
+    }
+}
+
+/* HEADER HERO TYPO UPDATE END */
+
+
+/* RESEARCH CARDS START */
+
+.research-section {
+    background: #FFFFFF !important;
+}
+
+.research-intro {
+    max-width: 850px;
+    color: #4C5964;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 48px;
+}
+
+/* Üç kartı yan yana yerleştir */
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Açık gri kartlar */
+.research-card {
+    min-height: 385px;
+    background: #F0F3F4;
+    border: 1px solid #E1E6E8;
+    border-radius: 5px;
+    padding: 30px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Orta kart */
+.research-card.featured {
+    background: #193F50;
+    border-color: #193F50;
+}
+
+/* Büyük numaralar */
+.research-number {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 63px;
+    line-height: 1;
+    color: #A5432C;
+}
+
+.research-card.featured .research-number {
+    color: #F2D6A2;
+}
+
+/* Küçük kategori başlıkları */
+.research-topic {
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #166B75;
+    margin-bottom: 16px;
+}
+
+.research-card.featured .research-topic {
+    color: #D3E7E9;
+}
+
+/* Tam araştırma soruları */
+.research-card h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #19344A;
+    margin: 0;
+}
+
+.research-card.featured h3 {
+    color: #FFFFFF;
+}
+
+/* Hafif hover efekti */
+.research-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(18, 39, 52, 0.10);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .research-grid {
+        gap: 12px;
+    }
+
+    .research-card {
+        padding: 22px 18px;
+    }
+
+    .research-card h3 {
+        font-size: 14px;
+    }
+}
+
+/* Telefon */
+@media (max-width: 700px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .research-card {
+        min-height: 260px;
+        padding: 26px;
+    }
+
+    .research-card h3 {
+        font-size: 16px;
+    }
+
+    .research-intro {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+}
+
+/* RESEARCH CARDS END */
+
+
+/* RESEARCH TEXT UPDATE START */
+
+/* Başlığın altındaki açıklama */
+.research-intro {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+/* Kartlardaki sorular */
+.research-card h3 {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    margin: 0;
+}
+
+/* Numaralar ve sorular arasındaki boşluk */
+.research-card-content {
+    width: 100%;
+}
+
+/* RESEARCH TEXT UPDATE END */
+
+
+/* RESEARCH LAYOUT V2 START */
+
+/* Açıklama metni: tam genişlik ve iki yana yaslı */
+.research-section .research-intro {
+    display: block;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 0 45px 0;
+    text-align: justify !important;
+    text-align-last: left;
+    text-justify: inter-word;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* Kartların genel düzeni */
+.research-section .research-card {
+    min-height: 360px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 38px;
+}
+
+/* Büyük numaralar */
+.research-section .research-number {
+    font-family: "Anton", sans-serif;
+    font-size: 70px;
+    line-height: 1;
+}
+
+/* Sorular kartın içini doldursun */
+.research-section .research-card-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.research-section .research-card h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.7;
+    text-align: justify !important;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .research-section .research-card {
+        padding: 22px;
+        gap: 24px;
+    }
+
+    .research-section .research-card h3 {
+        font-size: 16px;
+    }
+}
+
+/* Telefon */
+@media (max-width: 700px) {
+    .research-section .research-card {
+        min-height: 270px;
+    }
+
+    .research-section .research-card h3 {
+        font-size: 17px;
+    }
+}
+
+/* RESEARCH LAYOUT V2 END */
+
+
+/* QUESTION ALIGNMENT START */
+
+/* Kartların iç düzeni */
+.research-section .research-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 32px;
+}
+
+/* Numaraların yüksekliğini eşitle */
+.research-section .research-number {
+    height: 85px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* Soruları aynı hizaya getir */
+.research-section .research-card-content {
+    flex: none;
+    display: block;
+    width: 100%;
+    margin-top: 0;
+}
+
+/* Soruların yazı düzeni */
+.research-section .research-card h3 {
+    margin: 0;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+/* Telefon görünümü */
+@media (max-width: 700px) {
+    .research-section .research-card {
+        gap: 22px;
+    }
+
+    .research-section .research-number {
+        height: 70px;
+    }
+}
+
+/* QUESTION ALIGNMENT END */
+
+
+/* FINAL QUESTION ALIGNMENT START */
+
+/* Kartların boyut ve iç düzeni */
+.research-section .research-card {
+    min-height: 385px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0 !important;
+}
+
+/* Numaralar */
+.research-section .research-number {
+    height: auto !important;
+    margin-bottom: 35px;
+    flex-shrink: 0;
+}
+
+/* Tüm sorular aynı konumdan başlasın */
+.research-section .research-card-content {
+    flex: none !important;
+    display: block !important;
+    align-items: unset !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Soruların görünümünü eşitle */
+.research-section .research-card h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 17px !important;
+    font-weight: 600;
+    line-height: 1.7;
+    text-align: justify !important;
+    text-align-last: left;
+    hyphens: none !important;
+    overflow-wrap: normal;
+    word-break: normal;
+    margin: 0 !important;
+}
+
+/* FINAL QUESTION ALIGNMENT END */
+
+</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- TITLE SIZE UPDATE START -->
+<style>
+/* Ana başlık boyutu */
+.hero h1 {
+    font-size: clamp(48px, 6vw, 82px) !important;
+    line-height: 1.08 !important;
+    max-width: 850px !important;
+}
+
+/* Mobil görünüm */
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: clamp(40px, 9vw, 58px) !important;
+    }
+}
+</style>
+<!-- TITLE SIZE UPDATE END -->
+<style>
+.figure-image {
+    width: 100%;
+    background: #FFFFFF;
+    padding: 15px 0;
+}
+
+.figure-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.figure-commentary {
+    margin-top: 22px;
+    font-family: "Poppins", sans-serif;
+    color: #34434D;
+    line-height: 1.85;
+    text-align: justify;
+}
+
+.figure-commentary strong {
+    color: #19344A;
+}
+
+.figure-source {
+    font-size: 13px;
+    color: #64717B;
+    border-top: 1px solid #D7DFE3;
+    padding-top: 12px;
+}
+</style>
+<style>
+#research .research-intro,
+#findings .section-intro {
+    max-width: none;
+    width: 100%;
+}
+
+#findings .section-intro,
+#findings .figure-commentary p,
+#conclusion p,
+#limitations li {
+    text-align: justify;
+    text-align-last: left;
+}
+</style>
+<script>
+window.addEventListener("message", event => {
+    const message = event.data;
+    if (!message || message.type !== "ie421-figure-height" ||
+        !Number.isFinite(message.height) || message.height <= 0) return;
+
+    const frame = [...document.querySelectorAll("iframe[data-ie421-figure]")]
+        .find(item => item.contentWindow === event.source);
+    if (!frame) return;
+
+    const height = Math.ceil(message.height);
+    if (height <= 12000 && height !== frame.clientHeight) {
+        frame.style.height = height + "px";
+    }
+});
+</script>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="logo" href="#home">GLOBAL DISPLACEMENT / IE 421</a>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#research">Research</a>
+<a href="#findings">Findings</a>
+<a href="#conclusion">Conclusion</a>
+<a href="#limitations">Limitations &amp; Ethics</a>
+<a href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it" rel="noopener noreferrer" target="_blank">GitHub</a></nav>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<div class="kicker">IE 421 · Data Science for Engineers</div>
+<h1>The Global Refugee Landscape: Origins, Hosts, and Internal Displacement</h1>
+<p class="lead">
+      Exploring patterns of refugee movements, internal
+      displacement and economic conditions across countries
+      between 2008 and 2016.
+    </p>
+<div class="hero-details">
+<span>2008 — 2016</span>
+<span>UNHCR · WORLD BANK · IDMC</span>
+<span>ISTANBUL BILGI UNIVERSITY</span>
+</div>
+</div>
+</section>
+<section class="content research-section" id="research">
+<div class="container">
+<div class="section-label">01 / RESEARCH</div>
+<h2 class="section-title">Research Questions</h2>
+<p class="research-intro">
+      Refugee populations are unevenly distributed across the world,
+      with some countries hosting large numbers of refugees and
+      others being major countries of origin. These patterns change
+      over time and are shaped by different demographic and economic
+      contexts. Meanwhile, many displaced people remain within their
+      own countries. By examining these dimensions together, our
+      project aims to better understand global displacement patterns
+      and the differences across countries.
+    </p>
+<div class="research-grid">
+<article class="research-card">
+<div class="research-number">01</div>
+<div class="research-card-content">
+<h3>
+            What is the global distribution of refugees across
+            countries of origin and asylum, and how has it
+            changed over time?
+          </h3>
+</div>
+</article>
+<article class="research-card featured">
+<div class="research-number">02</div>
+<div class="research-card-content">
+<h3>
+            How are refugee populations related to the
+            population sizes and economic conditions
+            of host countries?
+          </h3>
+</div>
+</article>
+<article class="research-card">
+<div class="research-number">03</div>
+<div class="research-card-content">
+<h3>
+            How do the scale and drivers of internal
+            displacement vary across major
+            refugee-origin countries?
+          </h3>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="content findings" id="findings">
+<div class="container">
+<div class="section-label">02 / Analysis</div>
+<h2 class="section-title">Findings</h2>
+<p class="section-intro" style="; text-align: justify;">
+This section presents the main findings from our analysis
+of global displacement between 2008 and 2016. Through
+different visualizations, we highlight important patterns,
+changes over time, and differences across countries to
+better understand the overall picture.
+</p>
+<article class="figure">
+<div class="figure-header">
+<span class="figure-id">Figure 01</span>
+</div>
+<h3>Top 5 Refugee Origin Countries</h3>
+<div class="figure-image">
+<img alt="Top 5 Refugee Origin Countries" loading="lazy" src="visual/figure1_heatmap.png"/>
+</div>
+<div class="figure-commentary">
+<p>
+<strong>Key Takeaway:</strong>
+        Syria passed Afghanistan in 2014 and became the
+        largest refugee-origin country among the five,
+        reaching around 5.5 million refugees in 2016.
+    </p>
+<p>
+<strong>Interpretation:</strong>
+        Afghanistan had the highest numbers at first,
+        but this changed as more people fled Syria
+        after 2012. At the same time, Iraq's numbers
+        went down, showing that the main sources of
+        refugees can change quite a lot over the years.
+    </p>
+<p class="figure-source">
+        Source: UNHCR | Period: 2008–2016
+    </p>
+</div>
+</article>
+<article class="figure">
+<div class="figure-header">
+<span class="figure-id">Figure 02</span>
+</div>
+<h3>Top 5 Refugee Hosting Countries</h3>
+<div class="figure-image">
+<img alt="Top 5 Refugee Hosting Countries" loading="lazy" src="visual/figure2_bar_chart.png"/>
+</div>
+<div class="figure-commentary"><p><strong>Key Takeaway:</strong> Turkey saw the biggest increase, rising from around 10,000 refugees in 2008 to 2.87 million in 2016, becoming the largest host among the five countries.</p><p><strong>Interpretation:</strong> Pakistan hosted the most refugees at first, while Iran's numbers stayed fairly stable. Turkey's numbers then rose quickly after 2012, showing how refugee-hosting patterns can change over time.</p></div>
+</article>
+
+    <article class="figure">
+        <div class="figure-header">
+            <span class="figure-id">Figure 03</span>
+        </div>
+        <div class="figure-image"><img src="visual/figure3_boxplot.png" alt="figure3 boxplot" loading="lazy"></div>
+        
+        <div class="figure-commentary">
+            <p><strong>Key Takeaway:</strong> Out of the five countries, Jordan really stood out. From 2008 to 2016, it hosted a median of about 68 refugees per 1,000 locals.</p>
+            <p><strong>Interpretation:</strong> When you compare those numbers to each country's population, the picture shifts. Türkiye had the highest total number of refugees in 2016, while Jordan had the largest share relative to its population over that period. On top of that, the numbers bounced around quite a bit year to year in Türkiye and Syria, whereas Pakistan and Iran stayed constant.</p>
+        </div>
+
+    </article>
+    
+
+    <article class="figure">
+        <div class="figure-header">
+            <span class="figure-id">Figure 04</span>
+        </div>
+        <div class="figure-image"><img src="visual/figure4_overall_conflict_displacement.png" alt="figure4 overall conflict displacement" loading="lazy"></div>
+        
+        <div class="figure-commentary">
+            <p><strong>Key Takeaway:</strong> Across the five main refugee-origin countries, the reported number of people internally displaced by conflict more than doubled from 6.6 million in 2012 to 15.4 million in 2015. It fell slightly in 2016 but remained close to 15 million.</p>
+            <p><strong>Interpretation:</strong> Even after a slight decline in 2016, nearly 15 million people were still reported as displaced within their own countries. That puts the cross-border trends in Figure 1 in perspective. These countries were also dealing with displacement on a large scale within their borders. Figure 4 shows how the combined total for conflict-related displacement changed over time. A country-by-country comparison would show where the increase was concentrated and how it compared with disaster-related displacement.</p>
+        </div>
+
+    </article>
+    
+
+    <article class="figure">
+        <div class="figure-header">
+            <span class="figure-id">Figure 05</span>
+        </div>
+        <div class="figure-image"><iframe src="visual/figure5_interactive_bubble_chart__site_embed.html" title="figure5 interactive bubble chart" loading="lazy" data-ie421-figure style="display:block;width:100%;height:680px;border:0"></iframe></div>
+        
+    </article>
+    
+
+    <article class="figure">
+        <div class="figure-header">
+            <span class="figure-id">Figure 06</span>
+        </div>
+        <div class="figure-image"><iframe src="visual/figure6_advanced_refugee_globe__site_embed.html" title="figure6 advanced refugee globe" loading="lazy" data-ie421-figure style="display:block;width:100%;height:680px;border:0"></iframe></div>
+        
+    </article>
+    
+</div>
+</section>
+<section class="content" id="conclusion">
+<div class="container">
+<div class="section-label">03 / Conclusion</div>
+<h2 class="section-title">Conclusion</h2>
+<p>Syria overtook Afghanistan as the largest refugee-origin country among the five by 2014, and Türkiye became the largest host among the five by 2015. When we account for population size, Jordan stands out. Its median was about 68 reported refugees per 1,000 residents. The country-year observations in the bubble chart show no simple pattern between GDP per capita and the number of refugees hosted relative to population.</p>
+<p>Displacement within countries also grew sharply. Across the five main refugee-origin countries, the reported number of people internally displaced by conflict rose from 6.6 million in 2012 to 15.4 million in 2015. Taken together, the figures show why total refugee counts, counts relative to population, and internal displacement each matter when describing the scale of displacement.</p>
+</div>
+</section>
+<section class="content" id="limitations">
+<div class="container">
+<div class="section-label">04 / Limitations and Ethics</div>
+<h2 class="section-title">Limitations and Ethics</h2>
+<ul>
+<li>We selected the top five origin and host countries using their average annual reported refugee counts over 2008–2016. A country that ranked among the top five in a particular year can be left out of this fixed group.</li>
+<li>The chart scales make it easier to compare large values across countries and years. Small values and differences close to zero can be hard to see, and marks can overlap.</li>
+<li>A missing value means a count is unavailable. We keep it distinct from a reported zero. When some country-year counts are missing, totals based on available records can understate the scale of displacement.</li>
+<li>The internal displacement chart combines the available conflict-related counts across five countries. Country-level breakdowns and disaster-related counts are needed to compare where displacement rose and how its drivers varied.</li>
+<li>We present country-level figures and draw conclusions at that level. The charts show patterns in reported data. They cannot establish why individuals moved, whether GDP per capita caused a country to host more refugees, or how well people were supported.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<div style="font-family:Poppins,sans-serif;
+                color:white; padding:15px 0;">
+<h3 style="font-size:19px;
+                   font-weight:700;
+                   line-height:1.5;
+                   margin-bottom:18px;">
+            The Global Refugee Landscape:
+            Origins, Hosts, and Internal Displacement
+        </h3>
+<p style="margin:0 0 8px;">
+<strong>Course:</strong>
+            IE 421 · Data Science for Engineers
+        </p>
+<p style="margin:0 0 8px;">
+<strong>University:</strong>
+            Istanbul Bilgi University
+        </p>
+<p style="margin:0 0 8px;">
+<strong>Team:</strong> git-over-it
+             · 
+            <strong>Theme:</strong> T2 People on the Move
+        </p>
+<p style="margin:0; line-height:2;">
+<strong>Members:</strong>
+            Ece Özkanlı (123203036)
+            · Sıla Doğan (122203077)
+            · Yağmur Battal (123203104)
+        </p>
+</div>
+</footer>
+</body>
+</html>
