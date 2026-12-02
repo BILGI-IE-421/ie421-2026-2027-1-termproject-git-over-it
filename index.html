@@ -436,14 +436,12 @@ footer .footer-grid li + li {
 
 /* TYPOGRAPHY BLUR UPDATE START */
 
-/* Ana metinler */
 body {
     font-family: "DM Sans", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.7;
 }
 
-/* Bütün başlıklar */
 h1, h2, h3 {
     font-family: "Anton", Impact, sans-serif;
     font-weight: 400;
@@ -451,7 +449,6 @@ h1, h2, h3 {
     line-height: 1.18;
 }
 
-/* Ana sayfa başlığı */
 .hero h1 {
     font-family: "Anton", Impact, sans-serif;
     font-size: clamp(48px, 7vw, 92px);
@@ -459,14 +456,12 @@ h1, h2, h3 {
     letter-spacing: 0.3px;
 }
 
-/* Bölüm başlıkları */
 .section-title {
     font-family: "Anton", Impact, sans-serif;
     font-size: clamp(38px, 5vw, 62px);
     line-height: 1.2;
 }
 
-/* Alt başlıklar */
 .question h3,
 .figure h3,
 .explore-item h3 {
@@ -475,13 +470,11 @@ h1, h2, h3 {
     letter-spacing: 0.3px;
 }
 
-/* Navigasyon */
 nav a, .logo {
     font-family: "DM Sans", Arial, sans-serif;
     font-weight: 700;
 }
 
-/* Fotoğrafın blur efekti */
 .hero {
     position: relative;
     isolation: isolate;
@@ -489,7 +482,6 @@ nav a, .logo {
     overflow: hidden;
 }
 
-/* Fotoğrafı arka planda ayrı katmanda tutuyoruz */
 .hero::before {
     content: "";
     position: absolute;
@@ -505,7 +497,6 @@ nav a, .logo {
     transform: scale(1.04);
 }
 
-/* Yazının okunabilmesi için koyu katman */
 .hero::after {
     content: "";
     position: absolute;
@@ -520,7 +511,6 @@ nav a, .logo {
     );
 }
 
-/* Başlık ve diğer metinler net kalır */
 .hero-content {
     position: relative;
     z-index: 1;
@@ -533,7 +523,6 @@ nav a, .logo {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
 }
 
-/* Mobil uyumluluk */
 @media (max-width: 700px) {
     .hero h1 {
         font-size: clamp(43px, 10vw, 65px);
@@ -549,7 +538,6 @@ nav a, .logo {
 
 /* HEADER HERO TYPO UPDATE START */
 
-/* Genel tipografi */
 body {
     font-family: "Poppins", Arial, sans-serif;
     background: #ffffff;
@@ -572,7 +560,6 @@ h3 {
     font-weight: 600;
 }
 
-/* Header artık görselin üstünde */
 header {
     position: absolute;
     top: 0;
@@ -602,7 +589,6 @@ nav a:hover {
     color: #F2D6A2 !important;
 }
 
-/* Hero üstten header'ı da kapsasın */
 .hero {
     margin-top: 0 !important;
     padding-top: 150px !important;
@@ -614,7 +600,6 @@ nav a:hover {
     overflow: hidden;
 }
 
-/* Blur arka plan görseli */
 .hero::before {
     content: "";
     position: absolute;
@@ -628,7 +613,7 @@ nav a:hover {
     transform: scale(1.06);
 }
 
-/* Koyu overlay */
+/* dark overlay */
 .hero::after {
     content: "";
     position: absolute;
@@ -666,7 +651,6 @@ nav a:hover {
     max-width: 850px;
 }
 
-/* italik vurgu */
 .hero h1 em {
     color: #F2D6A2;
     font-style: italic;
@@ -674,7 +658,7 @@ nav a:hover {
     font-weight: 400;
 }
 
-/* Açıklama */
+/* explanation */
 .hero .lead {
     color: rgba(255,255,255,0.92);
     font-size: 18px;
@@ -682,7 +666,6 @@ nav a:hover {
     max-width: 690px;
 }
 
-/* Alt bilgi */
 .hero-details {
     border-top: 1px solid rgba(255,255,255,0.24);
     padding-top: 18px;
@@ -693,12 +676,10 @@ nav a:hover {
     gap: 20px 32px;
 }
 
-/* Eski hero foto bloğu görünmesin */
 .hero-photo {
     display: none !important;
 }
 
-/* Sayfanın diğer başlıkları */
 .section-title {
     font-size: clamp(38px, 5vw, 64px);
     line-height: 1.08;
@@ -712,7 +693,6 @@ nav a:hover {
     font-weight: 600;
 }
 
-/* Mobil */
 @media (max-width: 700px) {
     header {
         border-bottom: none;
@@ -766,14 +746,12 @@ nav a:hover {
     margin-bottom: 48px;
 }
 
-/* Üç kartı yan yana yerleştir */
 .research-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* Açık gri kartlar */
 .research-card {
     min-height: 385px;
     background: #F0F3F4;
@@ -790,13 +768,11 @@ nav a:hover {
         box-shadow 0.25s ease;
 }
 
-/* Orta kart */
 .research-card.featured {
     background: #193F50;
     border-color: #193F50;
 }
 
-/* Büyük numaralar */
 .research-number {
     font-family: "Anton", Impact, sans-serif;
     font-size: 63px;
@@ -808,7 +784,6 @@ nav a:hover {
     color: #F2D6A2;
 }
 
-/* Küçük kategori başlıkları */
 .research-topic {
     font-family: "Poppins", sans-serif;
     font-size: 11px;
@@ -822,7 +797,6 @@ nav a:hover {
     color: #D3E7E9;
 }
 
-/* Tam araştırma soruları */
 .research-card h3 {
     font-family: "Poppins", sans-serif;
     font-size: 16px;
@@ -836,13 +810,11 @@ nav a:hover {
     color: #FFFFFF;
 }
 
-/* Hafif hover efekti */
 .research-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 25px rgba(18, 39, 52, 0.10);
 }
 
-/* Tablet */
 @media (max-width: 900px) {
     .research-grid {
         gap: 12px;
@@ -857,7 +829,6 @@ nav a:hover {
     }
 }
 
-/* Telefon */
 @media (max-width: 700px) {
     .research-grid {
         grid-template-columns: 1fr;
@@ -884,14 +855,12 @@ nav a:hover {
 
 /* RESEARCH TEXT UPDATE START */
 
-/* Başlığın altındaki açıklama */
 .research-intro {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
 }
 
-/* Kartlardaki sorular */
 .research-card h3 {
     text-align: justify;
     text-justify: inter-word;
@@ -899,7 +868,6 @@ nav a:hover {
     margin: 0;
 }
 
-/* Numaralar ve sorular arasındaki boşluk */
 .research-card-content {
     width: 100%;
 }
@@ -909,7 +877,6 @@ nav a:hover {
 
 /* RESEARCH LAYOUT V2 START */
 
-/* Açıklama metni: tam genişlik ve iki yana yaslı */
 .research-section .research-intro {
     display: block;
     width: 100%;
@@ -922,7 +889,6 @@ nav a:hover {
     font-size: 16px;
 }
 
-/* Kartların genel düzeni */
 .research-section .research-card {
     min-height: 360px;
     padding: 30px;
@@ -932,14 +898,12 @@ nav a:hover {
     gap: 38px;
 }
 
-/* Büyük numaralar */
 .research-section .research-number {
     font-family: "Anton", sans-serif;
     font-size: 70px;
     line-height: 1;
 }
 
-/* Sorular kartın içini doldursun */
 .research-section .research-card-content {
     flex: 1;
     display: flex;
@@ -959,7 +923,6 @@ nav a:hover {
     margin: 0;
 }
 
-/* Tablet */
 @media (max-width: 1000px) {
     .research-section .research-card {
         padding: 22px;
@@ -971,7 +934,6 @@ nav a:hover {
     }
 }
 
-/* Telefon */
 @media (max-width: 700px) {
     .research-section .research-card {
         min-height: 270px;
@@ -987,7 +949,6 @@ nav a:hover {
 
 /* QUESTION ALIGNMENT START */
 
-/* Kartların iç düzeni */
 .research-section .research-card {
     display: flex;
     flex-direction: column;
@@ -995,14 +956,14 @@ nav a:hover {
     gap: 32px;
 }
 
-/* Numaraların yüksekliğini eşitle */
+
 .research-section .research-number {
     height: 85px;
     flex-shrink: 0;
     line-height: 1;
 }
 
-/* Soruları aynı hizaya getir */
+
 .research-section .research-card-content {
     flex: none;
     display: block;
@@ -1010,14 +971,14 @@ nav a:hover {
     margin-top: 0;
 }
 
-/* Soruların yazı düzeni */
+
 .research-section .research-card h3 {
     margin: 0;
     line-height: 1.65;
     text-align: justify;
 }
 
-/* Telefon görünümü */
+
 @media (max-width: 700px) {
     .research-section .research-card {
         gap: 22px;
@@ -1033,7 +994,7 @@ nav a:hover {
 
 /* FINAL QUESTION ALIGNMENT START */
 
-/* Kartların boyut ve iç düzeni */
+
 .research-section .research-card {
     min-height: 385px;
     display: flex;
@@ -1042,14 +1003,14 @@ nav a:hover {
     gap: 0 !important;
 }
 
-/* Numaralar */
+/* Numbers */
 .research-section .research-number {
     height: auto !important;
     margin-bottom: 35px;
     flex-shrink: 0;
 }
 
-/* Tüm sorular aynı konumdan başlasın */
+
 .research-section .research-card-content {
     flex: none !important;
     display: block !important;
@@ -1058,7 +1019,7 @@ nav a:hover {
     padding: 0 !important;
 }
 
-/* Soruların görünümünü eşitle */
+
 .research-section .research-card h3 {
     font-family: "Poppins", sans-serif;
     font-size: 17px !important;
@@ -1083,14 +1044,12 @@ nav a:hover {
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <!-- TITLE SIZE UPDATE START -->
 <style>
-/* Ana başlık boyutu */
 .hero h1 {
     font-size: clamp(48px, 6vw, 82px) !important;
     line-height: 1.08 !important;
     max-width: 850px !important;
 }
 
-/* Mobil görünüm */
 @media (max-width: 700px) {
     .hero h1 {
         font-size: clamp(40px, 9vw, 58px) !important;
