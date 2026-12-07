@@ -238,34 +238,34 @@ heatmap = sns.heatmap(
     ax=ax
 )
 
-    ax.set_facecolor("#E5E5E5")
+ax.set_facecolor("#E5E5E5")
 
-    # 10. Adjust annotation colors
+# 10. Adjust annotation colors
 
-    norm = heatmap.collections[0].norm
+norm = heatmap.collections[0].norm
 
-    for label in heatmap.texts:
+for label in heatmap.texts:
 
-        x, y = label.get_position()
+    x, y = label.get_position()
 
-        value = heatmap_data.iloc[
-            int(y - 0.5),
-            int(x - 0.5)
-        ]
+    value = heatmap_data.iloc[
+        int(y - 0.5),
+        int(x - 0.5)
+    ]
 
-        rgba = terracotta_cmap(norm(value))
+    rgba = terracotta_cmap(norm(value))
 
-        luminance = (
-            0.2126 * rgba[0]
-            + 0.7152 * rgba[1]
-            + 0.0722 * rgba[2]
-        )
+    luminance = (
+        0.2126 * rgba[0]
+        + 0.7152 * rgba[1]
+        + 0.0722 * rgba[2]
+    )
 
-        label.set_color(
-            "white" if luminance < 0.45 else "#21152F"
-        )
+    label.set_color(
+        "white" if luminance < 0.45 else "#21152F"
+    )
 
-        label.set_fontsize(10)
+    label.set_fontsize(10)
 
     # Explicitly label unavailable observations
 
