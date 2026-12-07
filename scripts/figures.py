@@ -202,22 +202,23 @@ def create_heatmap():
     print("Available observations:", heatmap_data.notna().sum().sum())
     print("Missing observations:", heatmap_data.isna().sum().sum())
 
-    # 8. Define the original purple color palette
+   # 8. Define a terracotta sequential palette
+# Light values = low refugee population
+# Dark values = high refugee population
 
-    purple_cmap = LinearSegmentedColormap.from_list(
-        "custom_purples",
-        [
-            "#E4D7F2",
-            "#B99AD9",
-            "#8863B8",
-            "#59318E",
-            "#32145C"
-        ]
-    )
+terracotta_cmap = LinearSegmentedColormap.from_list(
+    "custom_terracotta",
+    [
+        "#F6E7DF",  # very light warm beige
+        "#E9C3B0",  # soft clay
+        "#D79273",  # muted terracotta
+        "#B85C38",  # strong terracotta
+        "#7A2E1B"   # dark earth
+    ]
+)
 
-    # Missing values are displayed in grey
-
-    purple_cmap.set_bad("#E5E5E5")
+# Missing values are displayed in grey
+terracotta_cmap.set_bad("#E5E5E5")
 
     # 9. Create the heatmap
 
@@ -225,7 +226,7 @@ def create_heatmap():
 
     heatmap = sns.heatmap(
         heatmap_data,
-        cmap=purple_cmap,
+        cmap=terracotta_cmap,
         annot=True,
         fmt=".2f",
         linewidths=0.5,
@@ -252,7 +253,7 @@ def create_heatmap():
             int(x - 0.5)
         ]
 
-        rgba = purple_cmap(norm(value))
+        rgba = terracotta_cmap(norm(value))
 
         luminance = (
             0.2126 * rgba[0]
