@@ -220,23 +220,23 @@ terracotta_cmap = LinearSegmentedColormap.from_list(
 # Missing values are displayed in grey
 terracotta_cmap.set_bad("#E5E5E5")
 
-    # 9. Create the heatmap
+# 9. Create the heatmap
 
-    fig, ax = plt.subplots(figsize=(12, 5))
+fig, ax = plt.subplots(figsize=(12, 5))
 
-    heatmap = sns.heatmap(
-        heatmap_data,
-        cmap=terracotta_cmap,
-        annot=True,
-        fmt=".2f",
-        linewidths=0.5,
-        linecolor="white",
-        mask=heatmap_data.isna(),
-        cbar_kws={
-            "label": "Reported Refugee Population (Millions)"
-        },
-        ax=ax
-    )
+heatmap = sns.heatmap(
+    heatmap_data,
+    cmap=terracotta_cmap,
+    annot=True,
+    fmt=".2f",
+    linewidths=0.5,
+    linecolor="white",
+    mask=heatmap_data.isna(),
+    cbar_kws={
+        "label": "Reported Refugee Population (Millions)"
+    },
+    ax=ax
+)
 
     ax.set_facecolor("#E5E5E5")
 
