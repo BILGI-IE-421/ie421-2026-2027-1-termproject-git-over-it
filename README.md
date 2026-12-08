@@ -51,4 +51,4 @@ python scripts/figures.py
 ## Hosting
 GitHub Page: [git over it repository](https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-git-over-it)
 
-Website:[The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
+Website: [The Global Refugee Landscape: Origins, Hosts, and Internal Displacement](https://bilgi-ie-421.github.io/ie421-2026-2027-1-termproject-git-over-it/)
