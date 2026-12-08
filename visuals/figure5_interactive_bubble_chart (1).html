@@ -1,0 +1,832 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Interactive Refugee-Hosting Bubble Chart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Arimo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+    <style>
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arimo, Arial, sans-serif;
+        background: white;
+        color: #222;
+        margin: 0;
+        padding: 15px;
+    }
+
+    .dashboard {
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    .chart-title {
+        font-family: Anton, "Arial Narrow", sans-serif;
+        font-weight: 400;
+        font-size: clamp(22px, 3vw, 32px);
+        line-height: 1.2;
+        text-align: center;
+        margin: 10px 0 0;
+    }
+
+    .controls {
+        background: #F7F8FA;
+        border: 1px solid #DDDFE3;
+        border-radius: 10px;
+        padding: 15px 18px;
+        margin-bottom: 8px;
+    }
+
+    .control-heading {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .country-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .country-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .country-symbol {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+
+    .year-controls {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid #DDDFE3;
+    }
+
+    .year-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .slider-container {
+        flex: 1;
+        min-width: min(240px, 100%);
+    }
+
+    #year-slider {
+        width: 100%;
+        cursor: pointer;
+        accent-color: #332288;
+    }
+
+    .year-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #666;
+    }
+
+    #year-display {
+        min-width: 75px;
+        font-weight: bold;
+        color: #332288;
+    }
+
+    button {
+        font-family: inherit;
+        background: white;
+        border: 1px solid #BFC5CC;
+        border-radius: 6px;
+        padding: 8px 13px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #E9EDF2;
+    }
+
+    button.active {
+        background: #332288;
+        color: white;
+        border-color: #332288;
+    }
+
+    .status {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .chart-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 33%);
+        align-items: start;
+        gap: 12px;
+    }
+
+    .chart-panel {
+        min-width: 0;
+    }
+
+    .chart-sidebar {
+        min-width: 0;
+        padding-top: 25px;
+    }
+
+    .chart-legends {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: start;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    .host-legend {
+        list-style: none;
+        margin: 6px 0 0;
+        padding: 0;
+        font-size: 13px;
+    }
+
+    .host-legend li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 5px;
+    }
+
+    .chart-sidebar .slider-container {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .chart-sidebar .year-labels {
+        font-size: 10px;
+    }
+
+    .population-legend svg {
+        display: block;
+        max-width: 100%;
+    }
+
+    @media (max-width: 800px) {
+        .chart-row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .chart-sidebar {
+            padding-top: 0;
+        }
+    }
+
+    .population-heading {
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 3px;
+    }
+
+    .source-note {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.6;
+        padding: 12px 20px;
+        border-top: 1px solid #E5E5E5;
+    }
+
+    </style>
+
+    </head>
+
+    <body>
+
+    <div class="dashboard">
+
+        <div class="chart-row">
+            <div class="chart-panel"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>                <div id="refugee-bubble-chart" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("refugee-bubble-chart")) {                    Plotly.newPlot(                        "refugee-bubble-chart",                        [{"cliponaxis":false,"customdata":[[2008.0,75514204.0,980109.0,0.0],[2009.0,76457825.0,1070488.0,0.0],[2010.0,77420842.0,1073366.0,0.0],[2011.0,78383598.0,886468.0,0.0],[2012.0,79370580.0,868242.0,0.0],[2013.0,80414686.0,857354.0,0.0],[2014.0,81502045.0,982027.0,0.0],[2015.0,82619362.0,979437.0,0.0],[2016.0,83812228.0,979435.0,0.0]],"hovertemplate":"\u003cb\u003eIran\u003c\u002fb\u003e\u003cbr\u003eYear: %{customdata[0]:.0f}\u003cbr\u003eGDP per Capita (PPP): $%{x:,.0f}\u003cbr\u003eTotal Population: %{customdata[1]:,.0f}\u003cbr\u003eReported Refugees: %{customdata[2]:,.0f}\u003cbr\u003eRefugees per 1,000 Residents: %{y:.2f}\u003cbr\u003eMissing Refugee Records: %{customdata[3]:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#999933","line":{"color":"black","width":0.7},"opacity":0.9,"size":[75514204.0,76457825.0,77420842.0,78383598.0,79370580.0,80414686.0,81502045.0,82619362.0,83812228.0],"sizemode":"area","sizeref":122299.37166666667,"symbol":"circle"},"mode":"markers","name":"Iran","showlegend":true,"x":[15091.2506521463,15055.1494647199,15729.9131707266,15947.766097961,15159.2948206531,14734.740588719,15262.8515760903,14841.9048340737,15920.3718021202],"y":[12.979134362589589,14.001026055868056,13.86404451659154,11.309355817016716,10.939091033478652,10.661659488417328,12.04910870641344,11.854811950738618,11.686063279453686],"type":"scatter"},{"cliponaxis":false,"customdata":[[2008.0,6989866.0,500413.0,0.0],[2009.0,7141753.0,450756.0,0.0],[2010.0,7297043.0,450915.0,0.0],[2011.0,7480424.0,451009.0,0.0],[2012.0,7587127.0,302707.0,0.0],[2013.0,7991809.0,641915.0,0.0],[2014.0,8791710.0,654141.0,0.0],[2015.0,9544729.0,664118.0,0.0],[2016.0,10006367.0,685178.0,12.0]],"hovertemplate":"\u003cb\u003eJordan\u003c\u002fb\u003e\u003cbr\u003eYear: %{customdata[0]:.0f}\u003cbr\u003eGDP per Capita (PPP): $%{x:,.0f}\u003cbr\u003eTotal Population: %{customdata[1]:,.0f}\u003cbr\u003eReported Refugees: %{customdata[2]:,.0f}\u003cbr\u003eRefugees per 1,000 Residents: %{y:.2f}\u003cbr\u003eMissing Refugee Records: %{customdata[3]:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#0072B2","line":{"color":"black","width":0.7},"opacity":0.9,"size":[6989866.0,7141753.0,7297043.0,7480424.0,7587127.0,7991809.0,8791710.0,9544729.0,10006367.0],"sizemode":"area","sizeref":122299.37166666667,"symbol":"circle"},"mode":"markers","name":"Jordan","showlegend":true,"x":[11555.728825835,11888.6617212582,11942.572010796,11988.4963110815,12104.1217423938,11804.1225335126,11086.6905487513,10469.6306302225,10197.5044990617],"y":[71.59121505333577,63.11559640889289,61.79420896930442,60.291903239709406,39.89744734732923,80.32161429283407,74.40429677503012,69.57955537553764,68.47420247528399],"type":"scatter"},{"cliponaxis":false,"customdata":[[2008.0,189499113.0,1780935.0,0.0],[2009.0,194376534.0,1740711.0,0.0],[2010.0,199239047.0,1900621.0,0.0],[2011.0,203746065.0,1702700.0,0.0],[2012.0,207667125.0,1638456.0,0.0],[2013.0,211073978.0,1616507.0,0.0],[2014.0,214264647.0,1505525.0,0.0],[2015.0,217290883.0,1561162.0,0.0],[2016.0,220138869.0,1352551.0,7.0]],"hovertemplate":"\u003cb\u003ePakistan\u003c\u002fb\u003e\u003cbr\u003eYear: %{customdata[0]:.0f}\u003cbr\u003eGDP per Capita (PPP): $%{x:,.0f}\u003cbr\u003eTotal Population: %{customdata[1]:,.0f}\u003cbr\u003eReported Refugees: %{customdata[2]:,.0f}\u003cbr\u003eRefugees per 1,000 Residents: %{y:.2f}\u003cbr\u003eMissing Refugee Records: %{customdata[3]:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#88CCEE","line":{"color":"black","width":0.7},"opacity":0.9,"size":[189499113.0,194376534.0,199239047.0,203746065.0,207667125.0,211073978.0,214264647.0,217290883.0,220138869.0],"sizemode":"area","sizeref":122299.37166666667,"symbol":"circle"},"mode":"markers","name":"Pakistan","showlegend":true,"x":[4233.34830715497,4270.43882264229,4228.7817715945,4246.06710882497,4292.02110293486,4407.14705841377,4520.23463399286,4645.28631071145,4886.61212115378],"y":[9.398117868762796,8.955355691237914,9.539400175910297,8.356971213161835,7.889818862759332,7.658485500282749,7.026474134111354,7.184664070788465,6.144080807465219],"type":"scatter"},{"cliponaxis":false,"customdata":[[2008.0,21636564.0,1105698.0,0.0],[2009.0,21976969.0,1054466.0,0.0],[2010.0,22482421.0,1005472.0,0.0],[2011.0,22878098.0,755445.0,0.0],[2012.0,22759763.0,476506.0,0.0],[2013.0,21666917.0,149292.0,0.0],[2014.0,20273659.0,149140.0,0.0],[2015.0,19424618.0,21113.0,0.0],[2016.0,19193834.0,19797.0,6.0]],"hovertemplate":"\u003cb\u003eSyria\u003c\u002fb\u003e\u003cbr\u003eYear: %{customdata[0]:.0f}\u003cbr\u003eGDP per Capita (PPP): $%{x:,.0f}\u003cbr\u003eTotal Population: %{customdata[1]:,.0f}\u003cbr\u003eReported Refugees: %{customdata[2]:,.0f}\u003cbr\u003eRefugees per 1,000 Residents: %{y:.2f}\u003cbr\u003eMissing Refugee Records: %{customdata[3]:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B85C38","line":{"color":"black","width":0.7},"opacity":0.9,"size":[21636564.0,21976969.0,22482421.0,22878098.0,22759763.0,21666917.0,20273659.0,19424618.0,19193834.0],"sizemode":"area","sizeref":122299.37166666667,"symbol":"circle"},"mode":"markers","name":"Syria","showlegend":true,"x":[9093.12956891463,9481.56997895749,9749.57445219825,9854.03380162757,7296.32886794228,5648.60213025874,5414.37509688242,5414.83905242808,5128.91822862296],"y":[51.1032158340853,47.98050176983004,44.72258570373715,33.02044601784641,20.936334003126483,6.89032039029826,7.35634351944067,1.0869197015869243,1.0314249878372397],"type":"scatter"},{"cliponaxis":false,"customdata":[[2008.0,71051678.0,11103.0,0.0],[2009.0,72039206.0,10350.0,0.0],[2010.0,73142150.0,10032.0,0.0],[2011.0,74223629.0,14465.0,0.0],[2012.0,75175827.0,267063.0,0.0],[2013.0,76147624.0,609938.0,0.0],[2014.0,77181884.0,1587374.0,0.0],[2015.0,78218479.0,2541352.0,0.0],[2016.0,79277962.0,2869379.0,18.0]],"hovertemplate":"\u003cb\u003eTürkiye\u003c\u002fb\u003e\u003cbr\u003eYear: %{customdata[0]:.0f}\u003cbr\u003eGDP per Capita (PPP): $%{x:,.0f}\u003cbr\u003eTotal Population: %{customdata[1]:,.0f}\u003cbr\u003eReported Refugees: %{customdata[2]:,.0f}\u003cbr\u003eRefugees per 1,000 Residents: %{y:.2f}\u003cbr\u003eMissing Refugee Records: %{customdata[3]:.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#CC6677","line":{"color":"black","width":0.7},"opacity":0.9,"size":[71051678.0,72039206.0,73142150.0,74223629.0,75175827.0,76147624.0,77181884.0,78218479.0,79277962.0],"sizemode":"area","sizeref":122299.37166666667,"symbol":"circle"},"mode":"markers","name":"Türkiye","showlegend":true,"x":[19839.5845462269,18612.1925231905,19897.4464836887,21760.4291923634,22517.7148287875,24117.3121099839,24888.8521742576,25984.8027306177,26489.6436816046],"y":[0.1562665416571864,0.1436717667321319,0.1371575760351589,0.1948840307983324,3.552511633826124,8.009941321347071,20.56666561806136,32.490429787058375,36.1939046818585],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"Arimo, Arial, sans-serif","size":13,"color":"#222222"},"xaxis":{"tickfont":{"family":"Arimo, Arial, sans-serif"},"title":{"text":"GDP per Capita (PPP, constant 2021 international $)","font":{"family":"Arimo, Arial, sans-serif"}},"range":[2002.6955805934904,28715.72987260561],"autorange":false,"fixedrange":true,"tickformat":",.0f","ticks":"outside","ticklen":40,"tickcolor":"rgba(0,0,0,0)","showgrid":true,"gridcolor":"#E5E5E5","zeroline":false,"layer":"below traces"},"yaxis":{"tickfont":{"family":"Arimo, Arial, sans-serif"},"title":{"text":"Reported Refugees per 1,000 Residents","font":{"family":"Arimo, Arial, sans-serif"}},"range":[0,89.96020800797417],"autorange":false,"fixedrange":true,"showgrid":true,"gridcolor":"#E5E5E5","zeroline":false,"layer":"below traces"},"hoverlabel":{"font":{"family":"Arimo, Arial, sans-serif"}},"margin":{"l":85,"r":35,"t":25,"b":132},"height":550,"autosize":true,"showlegend":false,"hovermode":"closest","dragmode":false,"plot_bgcolor":"white","paper_bgcolor":"white"},                        {"displayModeBar": false, "scrollZoom": false, "doubleClick": false, "responsive": true, "displaylogo": false}                    )                };                            </script>        </div></div>
+            <aside class="chart-sidebar" aria-label="Chart legends and filters">
+                <div class="chart-legends">
+                    <div>
+                        <div class="population-heading">Host Country</div>
+                        <ul class="host-legend"><li><span class="country-symbol" style="background:#999933" aria-hidden="true"></span>Iran</li><li><span class="country-symbol" style="background:#0072B2" aria-hidden="true"></span>Jordan</li><li><span class="country-symbol" style="background:#88CCEE" aria-hidden="true"></span>Pakistan</li><li><span class="country-symbol" style="background:#B85C38" aria-hidden="true"></span>Syria</li><li><span class="country-symbol" style="background:#CC6677" aria-hidden="true"></span>Türkiye</li></ul>
+                    </div>
+                    
+    <div class="population-legend">
+
+        <div class="population-heading">
+            Bubble Area (Population)
+        </div>
+
+        <svg
+            width="144.19"
+            height="182.22"
+            viewBox="0 0 144.19 182.22"
+        >
+            
+            <circle
+                cx="30.59"
+                cy="12.00"
+                r="6.3940"
+                fill="#BDBDBD"
+                fill-opacity="0.75"
+                stroke="black"
+                stroke-width="0.7"
+            />
+
+            <text
+                x="69.19"
+                y="12.00"
+                dominant-baseline="middle"
+                font-family="Arimo, Arial, sans-serif"
+                font-size="12"
+                fill="#444444"
+            >
+                10 million
+            </text>
+        
+            <circle
+                cx="30.59"
+                cy="43.30"
+                r="14.2974"
+                fill="#BDBDBD"
+                fill-opacity="0.75"
+                stroke="black"
+                stroke-width="0.7"
+            />
+
+            <text
+                x="69.19"
+                y="43.30"
+                dominant-baseline="middle"
+                font-family="Arimo, Arial, sans-serif"
+                font-size="12"
+                fill="#444444"
+            >
+                50 million
+            </text>
+        
+            <circle
+                cx="30.59"
+                cy="86.81"
+                r="20.2196"
+                fill="#BDBDBD"
+                fill-opacity="0.75"
+                stroke="black"
+                stroke-width="0.7"
+            />
+
+            <text
+                x="69.19"
+                y="86.81"
+                dominant-baseline="middle"
+                font-family="Arimo, Arial, sans-serif"
+                font-size="12"
+                fill="#444444"
+            >
+                100 million
+            </text>
+        
+            <circle
+                cx="30.59"
+                cy="144.63"
+                r="28.5949"
+                fill="#BDBDBD"
+                fill-opacity="0.75"
+                stroke="black"
+                stroke-width="0.7"
+            />
+
+            <text
+                x="69.19"
+                y="144.63"
+                dominant-baseline="middle"
+                font-family="Arimo, Arial, sans-serif"
+                font-size="12"
+                fill="#444444"
+            >
+                200 million
+            </text>
+        
+        </svg>
+
+    </div>
+    
+                </div>
+
+        <div class="controls">
+
+            <div class="control-heading">
+                Select Countries
+            </div>
+
+            <div class="country-row">
+
+                
+        <label class="country-option">
+
+            <input
+                type="checkbox"
+                class="country-checkbox"
+                value="IRN"
+                checked
+            >
+
+            <span
+                class="country-symbol"
+                aria-hidden="true"
+                style="background:#999933"
+            ></span>
+
+            Iran
+
+        </label>
+        
+        <label class="country-option">
+
+            <input
+                type="checkbox"
+                class="country-checkbox"
+                value="JOR"
+                checked
+            >
+
+            <span
+                class="country-symbol"
+                aria-hidden="true"
+                style="background:#0072B2"
+            ></span>
+
+            Jordan
+
+        </label>
+        
+        <label class="country-option">
+
+            <input
+                type="checkbox"
+                class="country-checkbox"
+                value="PAK"
+                checked
+            >
+
+            <span
+                class="country-symbol"
+                aria-hidden="true"
+                style="background:#88CCEE"
+            ></span>
+
+            Pakistan
+
+        </label>
+        
+        <label class="country-option">
+
+            <input
+                type="checkbox"
+                class="country-checkbox"
+                value="SYR"
+                checked
+            >
+
+            <span
+                class="country-symbol"
+                aria-hidden="true"
+                style="background:#B85C38"
+            ></span>
+
+            Syria
+
+        </label>
+        
+        <label class="country-option">
+
+            <input
+                type="checkbox"
+                class="country-checkbox"
+                value="TUR"
+                checked
+            >
+
+            <span
+                class="country-symbol"
+                aria-hidden="true"
+                style="background:#CC6677"
+            ></span>
+
+            Türkiye
+
+        </label>
+        
+
+                <button id="select-all">
+                    Select All Countries
+                </button>
+
+            </div>
+
+            <div class="year-controls">
+
+                <div class="control-heading">
+                    Select Year
+                </div>
+
+                <div class="year-row">
+
+                    <button id="all-years" class="active">
+                        All Years
+                    </button>
+
+                    <div class="slider-container">
+
+                        <input
+                            type="range"
+                            id="year-slider"
+                            min="2008"
+                            max="2016"
+                            step="1"
+                            value="2008"
+                        >
+
+                        <div class="year-labels">
+                            <span>2008</span>
+                            <span>2009</span>
+                            <span>2010</span>
+                            <span>2011</span>
+                            <span>2012</span>
+                            <span>2013</span>
+                            <span>2014</span>
+                            <span>2015</span>
+                            <span>2016</span>
+                        </div>
+
+                    </div>
+
+                    <span id="year-display">
+                        All Years
+                    </span>
+
+                    <button id="reset">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="status" id="status-text"></div>
+
+        </div>
+
+            </aside>
+        </div>
+
+        <div class="source-note">
+
+            <b>Source:</b> UNHCR and World Bank.
+            Top five identified hosts ranked by mean annual
+            reported refugee stock, 2008–2016.
+
+            <br>
+
+            Each bubble represents one country-year observation.
+            Bubble area is proportional to population.
+            Axis ranges and bubble size scales remain fixed
+            across all filter selections.
+
+            <br>
+
+            Observations with unavailable or invalid indicators
+            are excluded. Partially missing refugee counts,
+            particularly in 2016, may understate hosting burden.
+
+        </div>
+
+    </div>
+
+    <script>
+
+    const fullData = {"IRN": [{"year": 2008, "gdp": 15091.2506521463, "burden": 12.979134362589589, "population": 75514204.0, "refugees": 980109.0, "missing_records": 0}, {"year": 2009, "gdp": 15055.1494647199, "burden": 14.001026055868056, "population": 76457825.0, "refugees": 1070488.0, "missing_records": 0}, {"year": 2010, "gdp": 15729.9131707266, "burden": 13.86404451659154, "population": 77420842.0, "refugees": 1073366.0, "missing_records": 0}, {"year": 2011, "gdp": 15947.766097961, "burden": 11.309355817016716, "population": 78383598.0, "refugees": 886468.0, "missing_records": 0}, {"year": 2012, "gdp": 15159.2948206531, "burden": 10.939091033478652, "population": 79370580.0, "refugees": 868242.0, "missing_records": 0}, {"year": 2013, "gdp": 14734.740588719, "burden": 10.661659488417328, "population": 80414686.0, "refugees": 857354.0, "missing_records": 0}, {"year": 2014, "gdp": 15262.8515760903, "burden": 12.04910870641344, "population": 81502045.0, "refugees": 982027.0, "missing_records": 0}, {"year": 2015, "gdp": 14841.9048340737, "burden": 11.854811950738618, "population": 82619362.0, "refugees": 979437.0, "missing_records": 0}, {"year": 2016, "gdp": 15920.3718021202, "burden": 11.686063279453686, "population": 83812228.0, "refugees": 979435.0, "missing_records": 0}], "JOR": [{"year": 2008, "gdp": 11555.728825835, "burden": 71.59121505333577, "population": 6989866.0, "refugees": 500413.0, "missing_records": 0}, {"year": 2009, "gdp": 11888.6617212582, "burden": 63.11559640889289, "population": 7141753.0, "refugees": 450756.0, "missing_records": 0}, {"year": 2010, "gdp": 11942.572010796, "burden": 61.79420896930442, "population": 7297043.0, "refugees": 450915.0, "missing_records": 0}, {"year": 2011, "gdp": 11988.4963110815, "burden": 60.291903239709406, "population": 7480424.0, "refugees": 451009.0, "missing_records": 0}, {"year": 2012, "gdp": 12104.1217423938, "burden": 39.89744734732923, "population": 7587127.0, "refugees": 302707.0, "missing_records": 0}, {"year": 2013, "gdp": 11804.1225335126, "burden": 80.32161429283407, "population": 7991809.0, "refugees": 641915.0, "missing_records": 0}, {"year": 2014, "gdp": 11086.6905487513, "burden": 74.40429677503012, "population": 8791710.0, "refugees": 654141.0, "missing_records": 0}, {"year": 2015, "gdp": 10469.6306302225, "burden": 69.57955537553764, "population": 9544729.0, "refugees": 664118.0, "missing_records": 0}, {"year": 2016, "gdp": 10197.5044990617, "burden": 68.47420247528399, "population": 10006367.0, "refugees": 685178.0, "missing_records": 12}], "PAK": [{"year": 2008, "gdp": 4233.34830715497, "burden": 9.398117868762796, "population": 189499113.0, "refugees": 1780935.0, "missing_records": 0}, {"year": 2009, "gdp": 4270.43882264229, "burden": 8.955355691237914, "population": 194376534.0, "refugees": 1740711.0, "missing_records": 0}, {"year": 2010, "gdp": 4228.7817715945, "burden": 9.539400175910297, "population": 199239047.0, "refugees": 1900621.0, "missing_records": 0}, {"year": 2011, "gdp": 4246.06710882497, "burden": 8.356971213161835, "population": 203746065.0, "refugees": 1702700.0, "missing_records": 0}, {"year": 2012, "gdp": 4292.02110293486, "burden": 7.889818862759332, "population": 207667125.0, "refugees": 1638456.0, "missing_records": 0}, {"year": 2013, "gdp": 4407.14705841377, "burden": 7.658485500282749, "population": 211073978.0, "refugees": 1616507.0, "missing_records": 0}, {"year": 2014, "gdp": 4520.23463399286, "burden": 7.026474134111354, "population": 214264647.0, "refugees": 1505525.0, "missing_records": 0}, {"year": 2015, "gdp": 4645.28631071145, "burden": 7.184664070788465, "population": 217290883.0, "refugees": 1561162.0, "missing_records": 0}, {"year": 2016, "gdp": 4886.61212115378, "burden": 6.144080807465219, "population": 220138869.0, "refugees": 1352551.0, "missing_records": 7}], "SYR": [{"year": 2008, "gdp": 9093.12956891463, "burden": 51.1032158340853, "population": 21636564.0, "refugees": 1105698.0, "missing_records": 0}, {"year": 2009, "gdp": 9481.56997895749, "burden": 47.98050176983004, "population": 21976969.0, "refugees": 1054466.0, "missing_records": 0}, {"year": 2010, "gdp": 9749.57445219825, "burden": 44.72258570373715, "population": 22482421.0, "refugees": 1005472.0, "missing_records": 0}, {"year": 2011, "gdp": 9854.03380162757, "burden": 33.02044601784641, "population": 22878098.0, "refugees": 755445.0, "missing_records": 0}, {"year": 2012, "gdp": 7296.32886794228, "burden": 20.936334003126483, "population": 22759763.0, "refugees": 476506.0, "missing_records": 0}, {"year": 2013, "gdp": 5648.60213025874, "burden": 6.89032039029826, "population": 21666917.0, "refugees": 149292.0, "missing_records": 0}, {"year": 2014, "gdp": 5414.37509688242, "burden": 7.35634351944067, "population": 20273659.0, "refugees": 149140.0, "missing_records": 0}, {"year": 2015, "gdp": 5414.83905242808, "burden": 1.0869197015869243, "population": 19424618.0, "refugees": 21113.0, "missing_records": 0}, {"year": 2016, "gdp": 5128.91822862296, "burden": 1.0314249878372397, "population": 19193834.0, "refugees": 19797.0, "missing_records": 6}], "TUR": [{"year": 2008, "gdp": 19839.5845462269, "burden": 0.1562665416571864, "population": 71051678.0, "refugees": 11103.0, "missing_records": 0}, {"year": 2009, "gdp": 18612.1925231905, "burden": 0.1436717667321319, "population": 72039206.0, "refugees": 10350.0, "missing_records": 0}, {"year": 2010, "gdp": 19897.4464836887, "burden": 0.1371575760351589, "population": 73142150.0, "refugees": 10032.0, "missing_records": 0}, {"year": 2011, "gdp": 21760.4291923634, "burden": 0.1948840307983324, "population": 74223629.0, "refugees": 14465.0, "missing_records": 0}, {"year": 2012, "gdp": 22517.7148287875, "burden": 3.552511633826124, "population": 75175827.0, "refugees": 267063.0, "missing_records": 0}, {"year": 2013, "gdp": 24117.3121099839, "burden": 8.009941321347071, "population": 76147624.0, "refugees": 609938.0, "missing_records": 0}, {"year": 2014, "gdp": 24888.8521742576, "burden": 20.56666561806136, "population": 77181884.0, "refugees": 1587374.0, "missing_records": 0}, {"year": 2015, "gdp": 25984.8027306177, "burden": 32.490429787058375, "population": 78218479.0, "refugees": 2541352.0, "missing_records": 0}, {"year": 2016, "gdp": 26489.6436816046, "burden": 36.1939046818585, "population": 79277962.0, "refugees": 2869379.0, "missing_records": 18}]};
+
+    const countryOrder = ["IRN", "JOR", "PAK", "SYR", "TUR"];
+
+    const fixedXRange = [2002.6955805934904, 28715.72987260561];
+
+    const fixedYRange = [0, 89.96020800797417];
+
+    const fixedSizeRef = 122299.37166666667;
+
+    const chart = document.getElementById(
+        "refugee-bubble-chart"
+    );
+
+    const checkboxes = document.querySelectorAll(
+        ".country-checkbox"
+    );
+
+    const slider = document.getElementById(
+        "year-slider"
+    );
+
+    const allYearsButton = document.getElementById(
+        "all-years"
+    );
+
+    const yearDisplay = document.getElementById(
+        "year-display"
+    );
+
+    const statusText = document.getElementById(
+        "status-text"
+    );
+
+    let selectedYear = null;
+
+
+    // ============================================================
+    // Apply country and year filters together
+    // ============================================================
+
+    function updateChart() {
+
+        const selectedCountries = Array.from(checkboxes)
+            .filter(box => box.checked)
+            .map(box => box.value);
+
+        const traceX = [];
+        const traceY = [];
+        const traceSizes = [];
+        const traceCustomData = [];
+        const traceVisibility = [];
+
+        let observationCount = 0;
+
+        countryOrder.forEach(code => {
+
+            const countrySelected =
+                selectedCountries.includes(code);
+
+            let rows = fullData[code];
+
+            if (selectedYear !== null) {
+
+                rows = rows.filter(
+                    row => row.year === selectedYear
+                );
+
+            }
+
+            if (!countrySelected) {
+                rows = [];
+            }
+
+            traceX.push(
+                rows.map(row => row.gdp)
+            );
+
+            traceY.push(
+                rows.map(row => row.burden)
+            );
+
+            traceSizes.push(
+                rows.map(row => row.population)
+            );
+
+            traceCustomData.push(
+                rows.map(row => [
+                    row.year,
+                    row.population,
+                    row.refugees,
+                    row.missing_records
+                ])
+            );
+
+            traceVisibility.push(countrySelected);
+
+            observationCount += rows.length;
+
+        });
+
+        // Update observations only.
+        // Keep axis ranges and bubble scale fixed.
+
+        Plotly.update(
+
+            chart,
+
+            {
+                "x": traceX,
+                "y": traceY,
+                "marker.size": traceSizes,
+                "marker.sizeref": countryOrder.map(
+                    () => fixedSizeRef
+                ),
+                "customdata": traceCustomData,
+                "visible": traceVisibility
+            },
+
+            {
+                "xaxis.range": fixedXRange,
+                "yaxis.range": fixedYRange,
+                "xaxis.autorange": false,
+                "yaxis.autorange": false,
+                "xaxis.fixedrange": true,
+                "yaxis.fixedrange": true
+            },
+
+            [0, 1, 2, 3, 4]
+
+        );
+
+        const yearText = selectedYear === null
+            ? "All Years"
+            : String(selectedYear);
+
+        yearDisplay.textContent = yearText;
+
+        allYearsButton.classList.toggle(
+            "active",
+            selectedYear === null
+        );
+
+        statusText.textContent =
+            "Selected countries: "
+            + selectedCountries.length
+            + " / 5"
+            + " | Year: "
+            + yearText
+            + " | Displayed observations: "
+            + observationCount;
+
+    }
+
+
+    // ============================================================
+    // Country selection
+    // ============================================================
+
+    checkboxes.forEach(box => {
+
+        box.addEventListener(
+            "change",
+            updateChart
+        );
+
+    });
+
+
+    // ============================================================
+    // Select all countries
+    // ============================================================
+
+    document.getElementById(
+        "select-all"
+    ).addEventListener("click", () => {
+
+        checkboxes.forEach(box => {
+            box.checked = true;
+        });
+
+        updateChart();
+
+    });
+
+
+    // ============================================================
+    // Year slider
+    // ============================================================
+
+    function selectSliderYear() {
+
+        selectedYear = Number(slider.value);
+
+        updateChart();
+
+    }
+
+    slider.addEventListener(
+        "input",
+        selectSliderYear
+    );
+
+    slider.addEventListener(
+        "change",
+        selectSliderYear
+    );
+
+    slider.addEventListener(
+        "click",
+        selectSliderYear
+    );
+
+
+    // ============================================================
+    // All years
+    // ============================================================
+
+    allYearsButton.addEventListener("click", () => {
+
+        selectedYear = null;
+
+        updateChart();
+
+    });
+
+
+    // ============================================================
+    // Reset all filters
+    // ============================================================
+
+    document.getElementById(
+        "reset"
+    ).addEventListener("click", () => {
+
+        checkboxes.forEach(box => {
+            box.checked = true;
+        });
+
+        selectedYear = null;
+
+        slider.value = 2008;
+
+        updateChart();
+
+    });
+
+
+    // ============================================================
+    // Initialize status
+    // ============================================================
+
+    statusText.textContent =
+        "Selected countries: 5 / 5"
+        + " | Year: All Years"
+        + " | Displayed observations: "
+        + countryOrder.reduce(
+            (total, code) => total + fullData[code].length,
+            0
+        );
+
+    </script>
+
+    <script>
+    (() => {
+        if (window.parent === window) return;
+
+        const dashboard = document.querySelector(".dashboard");
+        let lastHeight = 0;
+        let request = 0;
+
+        function measure() {
+            request = 0;
+            const padding = getComputedStyle(document.body);
+            const height = Math.ceil(dashboard.getBoundingClientRect().height
+                + parseFloat(padding.paddingTop) + parseFloat(padding.paddingBottom));
+            if (height > 0 && height !== lastHeight) {
+                lastHeight = height;
+                window.parent.postMessage({ type: "ie421-figure-height", height }, "*");
+            }
+        }
+
+        function schedule() {
+            if (!request) request = requestAnimationFrame(measure);
+        }
+
+        new ResizeObserver(schedule).observe(dashboard);
+        window.addEventListener("load", schedule);
+        document.fonts?.ready.then(schedule);
+        schedule();
+    })();
+    </script>
+
+    </body>
+
+    </html>
+    
