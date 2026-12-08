@@ -1,11 +1,11 @@
 # IE 421 - Data Science for Engineers Term Project 
 
 ## The Global Refugee Landscape: Origins, Hosts, and Internal Displacement
-Refugee movements around the world and the forced displacement of people do not occur at the same level everywhere. While some countries receive a significant numbers of refugees, others stand out as the regions from which refugees depart most frequently, and this distribution can vary over time. 
+Refugee movements around the world and the forced displacement of people do not occur at the same level everywhere. While some countries receive a significant number of refugees, others stand out as the regions from which refugees depart most frequently. This distribution can vary over time depending on changing political, social, and economic conditions.
 
-While preparing this project, we combined various data sources, including United Nations refugee data, World Bank statistics on population and GDP per capita based on purchasing power parity, and the IDMC’s reports on internal displacement. Using these data, we analyze the relationships between refugee and displacement statistics and the economic conditions and population sizes of host countries between 2008 and 2016. We also examine the main factors leading to the internal displacement of people within their own countries.
+While preparing this project, we combined various data sources, including United Nations refugee data, World Bank statistics on population and GDP per capita based on purchasing power parity, and the IDMC’s reports on internal displacement. Using these data, we analyze the relationships between refugee and displacement statistics and the economic conditions and population sizes of host countries between 2008 and 2016. We also examine the main factors leading to the internal displacement of people within their own countries. Through different data visualization techniques, we explore historical trends, geographical differences, and patterns of displacement across countries.
 
-Ultimately, this project aims to provide a better understanding of global refugee and forced displacement dynamics, highlight differences and imbalances among countries, and provide meaningful insights into the challenges faced by different regions.
+Ultimately, this project aims to provide a better understanding of global refugee and forced displacement dynamics, highlight differences and imbalances among countries, and provide meaningful insights into the challenges faced by different regions while emphasizing the human dimension behind these statistical findings and observed inequalities.
 
 
 ## Group Members
