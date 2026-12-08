@@ -1,11 +1,11 @@
 # IE 421 - Data Science for Engineers Term Project 
 
 ## The Global Refugee Landscape: Origins, Hosts, and Internal Displacement
-Refugee movements around the world and the forced displacement of people do not occur at the same level everywhere.While some countries receive a significant numbers of refugees, others stand out as the regions from which refugees depart most frequently, and this distribution can vary over time. 
+Refugee movements around the world and the forced displacement of people do not occur at the same level everywhere. While some countries receive a significant numbers of refugees, others stand out as the regions from which refugees depart most frequently, and this distribution can vary over time. 
 
-While preparing this project, we combined various data sources, including United Nations refugee data, World Bank statistics on GDP per capita based on population and purchasing power parity, and the IDMC’s reports on internal displacement. Using these datas, we analyze the relationships between refugee and displacement statistics and the economic conditions and population sizes of host countries. We also examine the main factors leading to the internal displacement of people within their own countries.
+While preparing this project, we combined various data sources, including United Nations refugee data, World Bank statistics on population and GDP per capita based on purchasing power parity, and the IDMC’s reports on internal displacement. Using these data, we analyze the relationships between refugee and displacement statistics and the economic conditions and population sizes of host countries between 2008 and 2016. We also examine the main factors leading to the internal displacement of people within their own countries.
 
-Ultimately, this project aims to a better understanding of global migration dynamics, highlight differences and imbalances among countries, and provide meaningful insights into the challenges faced by different regions.
+Ultimately, this project aims to provide a better understanding of global refugee and forced displacement dynamics, highlight differences and imbalances among countries, and provide meaningful insights into the challenges faced by different regions.
 
 
 ## Group Members
